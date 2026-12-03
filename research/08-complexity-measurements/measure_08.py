@@ -39,8 +39,9 @@ def make_numbers(n, seed=8):
 
     Подсказка: random.Random(seed) — свой генератор, у него есть метод sample.
     """
-    # TODO
-    raise NotImplementedError
+    rng = random.Random(seed)
+    population = range(0, 10 * n)
+    return rng.sample(population, n)
 
 
 def make_intervals(n, seed=8):
@@ -59,8 +60,15 @@ def measure_time(func, *args, repeats=5):
     Так же, как в программе measurements.py с занятия 4: perf_counter до
     и после вызова, время каждого вызова в список, в ответ — медиана.
     """
-    # TODO
-    raise NotImplementedError
+    times = []
+    for _ in range(repeats):
+        start = perf_counter()
+        func(*args)
+        end = perf_counter()
+        
+        times.append(end - start)
+        
+    return median(times)
 
 
 def growth_ratios(times):
@@ -69,8 +77,10 @@ def growth_ratios(times):
     growth_ratios([1.0, 2.0, 8.0]) == [2.0, 4.0]
     Для пустого списка и списка из одного времени ответ — пустой список.
     """
-    # TODO
-    raise NotImplementedError
+    if len(times) < 2:
+        return []
+    
+    return [times[i] / times[i - 1] for i in range(1, len(times))]
 
 
 def measure_k_series(n, ks, repeats=3):
@@ -79,8 +89,15 @@ def measure_k_series(n, ks, repeats=3):
     Вернуть список пар (k, секунды) в том же порядке, что ks.
     Данные готовятся один раз, до замеров: make_numbers(n).
     """
-    # TODO
-    raise NotImplementedError
+    data = make_numbers(n)
+    
+    results = []
+    for k in ks:
+        elapsed = measure_time(window_sum_slices, data, k, repeats=repeats)
+        
+        results.append((k, elapsed))
+        
+    return results
 
 
 # Что измеряем: имя в таблице, функция, как построить вход размера n,
